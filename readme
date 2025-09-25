@@ -1,0 +1,136 @@
+Implementar em C ou C++ o algoritmo A* para encontrar uma sequência
+mínima (ótima) de movimentos das peças de xadrez nos tabuleiros dos
+problemas 1 e 2, que levem dos seus estados iniciais a algum estado
+que atenda ao objetivo do problema.
+
+A implementação deve separar em módulos de código fonte indemendentes:
+
+- o procedimento de busca que executa o algoritmo A* e gera a saída
+  esperada;
+
+- a estrutura de dados que armazena a fila de prioridade do A*;
+
+- a modelagem de cada um dos problemas como problemas de busca no
+  espaço de estados;
+
+- a função heurística usada para guiar o procedimento de busca em cada
+  problema.
+
+O movimento das peças no tabuleiro seguem o padrão de movimento das
+peças do jogo de xadrez. Duas peças não podem ocupar uma mesma posição
+do tabuleiro. Um peça só pode se movimentar se o destino do movimento
+for a posição desocupada do tabuleiro.
+
+Os dois problemas que devem ser resolvidos são dados pelos diagramas
+que seguem.
+
+
+Problema 1
+
+Estado inicial:
+
+   123456
+  ########
+1 #kbbbbt#
+2 #cccctt#
+3 #####t_#
+  ########
+
+Objetivo: levar o cavalo preto 'k' para a posição (3,6) do tabuleiro
+
+   123456
+  ########
+1 #??????#
+2 #??????#
+3 #####?k#
+  ########
+
+Legenda:
+
+#: borda do tabuleiro
+k: cavalo preto
+b: bispo branco
+c: cavalo branco
+t: torre branca
+_: espaço não ocupado do tabuleiro
+?: qualquer peça branca ou espaço não ocupado
+
+
+Problema 2
+
+Estado inicial:
+
+   1234
+  ######
+1 #cccc# 
+2 #bbbb#
+3 #tttt#
+4 #_##p#
+  ######
+
+Estado intermediário 1: levar o peão 'p' até a posição (1,4)
+
+   1234
+  ######
+1 #???p# 
+2 #????#
+3 #????#
+4 #?##?#
+  ######
+
+Estado intermediário 2: o peão 'p' é automaticamente substituído pela
+rainha 'q'
+
+   1234
+  ######
+1 #???q# 
+2 #????#
+3 #????#
+4 #?##?#
+  ######
+
+Objetivo: levar a rainha 'q' para a posição (4,1) do tabuleiro
+
+   1234
+  ######
+1 #????# 
+2 #????#
+3 #????#
+4 #q##?#
+  ######
+
+Legenda:
+
+#: borda do tabuleiro
+p: peão branco
+q: rainha branca
+b: bispo branco
+c: cavalo branco
+t: torre branca
+_: espaço não ocupado do tabuleiro
+?: qualquer peça branca ou espaço não ocupado
+
+
+A saída do seu programa deve ser a sequência de ações mínima que leva
+do tabuleiro inicial para algum tabuleiro que atenda ao objetivo do
+problema. Cada ação deve ser apresentada em formato texto, uma por
+linha, no formato:
+
+<peça> <linha origem> <coluna origem> <linha destino> <coluna destino>
+
+Por exemplo, considerando o tabuleiro inicial do problema 1, a
+sequência de 3 ações:
+
+t 2 6 3 6
+b 1 5 2 6
+c 2 3 1 5
+
+resulta no tabuleiro:
+
+   123456
+  ########
+1 #kbbbct#
+2 #cc_ctb#
+3 #####tt#
+  ########
+
